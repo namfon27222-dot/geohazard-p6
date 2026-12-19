@@ -2,7 +2,13 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#1b365d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>นิทานการ์ตูนภาพเคลื่อนไหวซิงก์เสียง &amp; ซาวด์เอฟเฟกต์ : ธรณีพิบัติภัยใกล้ตัว ป.6 (18 แผน)</title>
   <style>
     * { box-sizing: border-box; }
@@ -554,6 +560,27 @@
       font-size: 0.88em;
     }
     .ref-link-btn:hover { background: #dbeafe; }
+    /* Mobile-First Touch & Responsive Polish (iPhone / Android / Tablet) */
+    button, a.btn, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 640px) {
+      body { padding: 8px; font-size: 15px; }
+      .card { padding: 12px 13px; border-radius: 14px; margin-bottom: 10px; }
+      h1 { font-size: 1.18em; line-height: 1.35; }
+      h2 { font-size: 1.06em; }
+      .badge { font-size: 0.76em; padding: 3px 10px; }
+      .sub { font-size: 0.84em; }
+      .btn { padding: 9px 12px; font-size: 0.86em; min-height: 40px; }
+      .audio-bar { padding: 8px 10px; gap: 7px; font-size: 0.82em; }
+      .audio-bar select { max-width: 100%; padding: 6px 8px; font-size: 0.92em; }
+      .unit-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; gap: 6px; }
+      .unit-tab { flex: 0 0 auto; white-space: nowrap; padding: 8px 12px; font-size: 0.84em; }
+      .cinema-box { border-width: 2px; border-radius: 13px; }
+      .subtitle-bar { padding: 9px 11px; font-size: 0.88em; line-height: 1.5; }
+      .choice-btn { padding: 11px 12px; font-size: 0.92em; min-height: 44px; }
+      .panel { padding: 11px; }
+      .team-strip { gap: 5px; }
+      .team-btn { padding: 5px 8px; font-size: 0.8em; }
+    }
   </style>
 </head>
 <body>
@@ -583,15 +610,16 @@
         <span id="sfx-toggle-wrap"></span>
         <span id="bgm-toggle-wrap"></span>
         <label>🎙️ จังหวะพากย์:
-          <select id="rate-sel" onchange="st.voiceRate=parseFloat(this.value)">
-            <option value="0.85" selected>🌸 นุ่มนวลชวนฟัง (0.85x)</option>
-            <option value="0.92">🎙️ ปกติพอดี (0.92x)</option>
-            <option value="1.0">⚡ กระชับ (1.00x)</option>
+          <select id="rate-sel" onchange="st.voiceRate=parseFloat(this.value);if(typeof currentAudio!=='undefined'&&currentAudio)currentAudio.playbackRate=st.voiceRate;">
+            <option value="0.85">🌸 ช้าลงนุ่มนวล (0.85x)</option>
+            <option value="0.92">🌿 ช้าลงเล็กน้อย (0.92x)</option>
+            <option value="1.0" selected>🎙️ ปกติพอดี (1.00x • AI ชัดใส)</option>
+            <option value="1.1">⚡ กระชับ (1.10x)</option>
           </select>
         </label>
         <label>👩 เสียงผู้บรรยาย:
           <select id="voice-sel" onchange="st.voiceURI=this.value">
-            <option value="">(อัตโนมัติ: เสียงไทยนุ่มนวล)</option>
+            <option value="">✨ เสียงพากย์ AI ผู้หญิงนุ่มนวล (ชัดใส HD)</option>
           </select>
         </label>
       </div>
@@ -868,7 +896,9 @@
         return `เอส ${num} คือ ${nm}`;
       });
 
-      s = s.replace(/ศรลม/g, 'สอน ลม');
+      s = s.replace(/ผู้ทรงคุณวุฒิ/g, 'ผู้ทรงคุณนะวุด');
+      s = s.replace(/นฤมล กิจนิยม/g, 'นฤมล กิด นิยม');
+      s = s.replace(/ศรลม/g, 'สอนลม');
       s = s.replace(/สวี/g, 'สะ หวี');
       s = s.replace(/ทิลลี/g, 'ทิล ลี');
       s = s.replace(/ธรณีพิบัติภัย/g, 'ทอ ระ นี พิ บัด ไพ');
@@ -899,7 +929,7 @@
         t: '0:00 – 1:00',
         title: 'ช็อต 1 : แนะนำตัวและบริบทพื้นที่เสี่ยงภัย จ.ชุมพร',
         visual: '🎥 กล้องตั้งตรงเห็นครูในห้องเรียน ป.6/6 [0:28 ขึ้นแผนที่ จ.ชุมพร ชี้พิกัด อ.เมือง–อ.สวี–อ.หลังสวน กับ 4 ภัยซ้ำซาก]',
-        voice: 'สวัสดีคณะกรรมการผู้ทรงคุณวุฒิทุกท่านค่ะ ดิฉัน นางสาวนฤมล กิจนิยม ครูชำนาญการพิเศษ โรงเรียนอนุบาลชุมพร สพป.ชุมพร เขต 1 สอนวิชาวิทยาศาสตร์พื้นฐาน รหัสวิชา ว 16101 ชั้นประถมศึกษาปีที่ 6 ค่ะ จังหวัดชุมพรเป็นพื้นที่ภาคใต้ฝั่งอ่าวไทยที่เผชิญธรณีพิบัติภัยซ้ำซากในฤดูมรสุม ทั้งน้ำท่วม ดินโคลนถล่ม หลุมยุบ และการกัดเซาะชายฝั่งค่ะ',
+        voice: 'สวัสดีคณะกรรมการผู้ทรงคุณวุฒิทุกท่านค่ะ ดิฉัน นางสาวนฤมล กิจนิยม ครูชำนาญการพิเศษ โรงเรียนอนุบาลชุมพร สำนักงานเขตพื้นที่การศึกษาประถมศึกษาชุมพร เขต 1 สอนรายวิชาวิทยาศาสตร์และเทคโนโลยี รหัสวิชา ว 16101 ชั้นประถมศึกษาปีที่ 6 ค่ะ จังหวัดชุมพรเป็นพื้นที่ภาคใต้ฝั่งอ่าวไทยที่เผชิญธรณีพิบัติภัยซ้ำซากในฤดูมรสุม ทั้งน้ำท่วม ดินโคลนถล่ม หลุมยุบ และการกัดเซาะชายฝั่งค่ะ',
         badge: 'บริบทจริง + ตัวตนครู',
         svg: 'ls1'
       },
@@ -931,7 +961,7 @@
         t: '7:30 – 8:30',
         title: 'ช็อต 5 : การขยายผล PLC & เครือข่าย สพป.ชุมพร เขต 1 และขอบคุณ',
         visual: '🏫 [7:30 ขึ้นภาพวง PLC ครู รร.อนุบาลชุมพร + สื่อเตือนภัย Do-Good] → [8:05 ตัดกลับภาพครูยิ้มไหว้ขอบคุณอย่างสุภาพ จบที่ ~8:30 นาที]',
-        voice: 'ดิฉันยังได้นำนวัตกรรมชุดนี้แลกเปลี่ยนเรียนรู้ในวง PLC ของโรงเรียนอนุบาลชุมพร เพื่อขยายผลสู่ชั้น ป.6 ทั้ง 9 ห้องเรียน และเครือข่าย สพป.ชุมพร เขต 1 เพื่อสร้างเยาวชนที่ฉลาดรู้ด้านวิทยาศาสตร์และปลอดภัยจากธรณีพิบัติภัยอย่างยั่งยืนค่ะ ขอกราบขอบพระคุณคณะกรรมการผู้ทรงคุณวุฒิทุกท่านค่ะ สวัสดีค่ะ',
+        voice: 'ดิฉันยังได้นำนวัตกรรมชุดนี้แลกเปลี่ยนเรียนรู้ในวง PLC ของโรงเรียนอนุบาลชุมพร เพื่อขยายผลสู่ชั้น ป.6 ทั้ง 9 ห้องเรียน และเครือข่าย สำนักงานเขตพื้นที่การศึกษาประถมศึกษาชุมพร เขต 1 เพื่อสร้างเยาวชนที่ฉลาดรู้ด้านวิทยาศาสตร์และปลอดภัยจากธรณีพิบัติภัยอย่างยั่งยืนค่ะ ขอกราบขอบพระคุณคณะกรรมการผู้ทรงคุณวุฒิทุกท่านค่ะ สวัสดีค่ะ',
         badge: 'ขยายผล PLC + ปิดคลิป',
         svg: 'u6_3'
       }
@@ -1265,7 +1295,7 @@
     let st = {
       uid: 1, mode: 'story', page: 0,
       beatIdx: 0, isSpeaking: false, autoChain: false,
-      sfxOn: true, quizMusicOn: true, voiceRate: 0.85, voiceURI: '',
+      sfxOn: true, quizMusicOn: true, voiceRate: 1.0, voiceURI: '',
       presIdx: 0,
       teams: [0,0,0,0,0,0],
       rpGrp: 0, rpSec: 180, rpMax: 180, rpRun: false,
@@ -1280,7 +1310,10 @@
       qIdx: 0, qScore: 0, qDone: false, qFb: '', sdl: '',
       stuNo: '', stuName: '', stuGrp: '1',
       presentMode: null,
-      cloudUrl: (() => { try { return localStorage.getItem('p6_geohazard_cloud_url_v13') || ''; } catch(e) { return ''; } })(),
+      cloudUrl: (() => {
+        const defUrl = 'https://script.google.com/macros/s/AKfycbw-QBAZp_39ErRSPmxtxReEyqzYTm-EhyUmsxAPqSBvCTjNT9TIzhmdWJz4uGh-L7mE/exec';
+        try { return localStorage.getItem('p6_geohazard_cloud_url_v13') || defUrl; } catch(e) { return defUrl; }
+      })(),
       cloudMsg: '',
       quizLogs: (() => { try { return JSON.parse(localStorage.getItem('p6_geohazard_logs_v1') || '[]'); } catch(e) { return []; } })()
     };
@@ -1454,7 +1487,7 @@
       if (!sel) return;
       const thVoices = vs.filter(v => (v.lang || '').toLowerCase().startsWith('th'));
       const list = thVoices.length ? thVoices : vs.slice(0, 8);
-      sel.innerHTML = `<option value="">(อัตโนมัติ: เสียงไทยนุ่มนวล)</option>` + list.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('');
+      sel.innerHTML = `<option value="">✨ เสียงพากย์ AI ผู้หญิงนุ่มนวล (ชัดใส HD)</option>` + list.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('');
       if (st.voiceURI) sel.value = st.voiceURI;
     }
     if ('speechSynthesis' in window) {
@@ -2137,14 +2170,57 @@
       </svg>`;
     }
 
+    let currentAudio = null;
+    const REMOTE_AUDIO_BASE = 'https://namfon27222-dot.github.io/geohazard-p6/audio/';
+    const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+    let sharedAudio = null;
+    let mobileAudioUnlocked = false;
+
+    function getSharedAudio() {
+      if (!sharedAudio) {
+        sharedAudio = new Audio();
+        sharedAudio.playsInline = true;
+        sharedAudio.setAttribute('playsinline', '');
+        sharedAudio.setAttribute('webkit-playsinline', '');
+        sharedAudio.preload = 'auto';
+      }
+      return sharedAudio;
+    }
+
+    function unlockMobileAudio() {
+      try { getCtx(); } catch (e) {}
+      if (mobileAudioUnlocked) return;
+      try {
+        const a = getSharedAudio();
+        a.muted = true;
+        a.src = SILENT_WAV;
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            a.pause();
+            a.muted = false;
+            mobileAudioUnlocked = true;
+          }).catch(() => { a.muted = false; });
+        } else {
+          a.muted = false;
+          mobileAudioUnlocked = true;
+        }
+      } catch (e) {}
+    }
+
     function stopSpeak() {
       speakSession++;
       st.isSpeaking = false;
       st.autoChain = false;
-      if (curAudio) {
-        try { curAudio.pause(); curAudio.src = ''; } catch(e) {}
-        curAudio = null;
+      if (sharedAudio) {
+        try {
+          sharedAudio.onended = null;
+          sharedAudio.onerror = null;
+          sharedAudio.pause();
+          sharedAudio.currentTime = 0;
+        } catch (e) {}
       }
+      currentAudio = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       render();
     }
@@ -2154,86 +2230,92 @@
       const vs = window.speechSynthesis.getVoices() || [];
       if (vs.length) cachedVoices = vs;
       if (st.voiceURI) {
-        const chosen = cachedVoices.find(v => v.voiceURI === st.voiceURI && (v.lang || '').toLowerCase().startsWith('th'));
+        const chosen = cachedVoices.find(v => v.voiceURI === st.voiceURI);
         if (chosen) return chosen;
       }
       const ths = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith('th'));
-      if (!ths.length) return null;
-      return (
-        ths.find(v => /premwadee|kanya|pattara|narisa/i.test(v.name || '')) ||
-        ths.find(v => /google/i.test(v.name || '')) ||
-        ths[0]
-      );
+      const softFemale = ths.find(v => /premwadee|kanya|pattara|narisa|female|google/i.test(v.name || ''));
+      return softFemale || ths[0] || null;
     }
 
-    function speakThaiOnlineFallback(cleanTxt, mySess, onDone) {
-      const words = cleanTxt.split(/\s+/);
-      const chunks = [];
-      let buf = '';
-      words.forEach(w => {
-        if (buf && (buf.length + w.length + 1) > 145) {
-          chunks.push(buf.trim());
-          buf = w;
-        } else {
-          buf = buf ? (buf + ' ' + w) : w;
-        }
-      });
-      if (buf.trim()) chunks.push(buf.trim());
-      if (!chunks.length) { if (onDone) onDone(); return; }
-
-      const playChunk = (ci) => {
-        if (mySess !== speakSession) return;
-        if (ci >= chunks.length) {
-          if (onDone) setTimeout(onDone, 320);
-          return;
-        }
-        const url = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=th&client=tw-ob&q=' + encodeURIComponent(chunks[ci]);
-        const au = new Audio(url);
-        curAudio = au;
-        au.playbackRate = Math.min(1.05, Math.max(0.85, (st.voiceRate || 0.85) + 0.08));
-        au.onended = () => {
-          if (mySess === speakSession) setTimeout(() => playChunk(ci + 1), 160);
-        };
-        au.onerror = () => {
-          if (mySess === speakSession && onDone) setTimeout(onDone, 320);
-        };
-        au.play().catch(() => {
-          if (mySess === speakSession && onDone) setTimeout(onDone, 320);
-        });
-      };
-      playChunk(0);
-    }
-
-    function speakTextOnly(rawTxt, onDone) {
+    function speakBrowserFallback(rawTxt, onDone, mySess) {
       const cleanTxt = thaiPronounce(rawTxt);
-      if (curAudio) {
-        try { curAudio.pause(); curAudio.src = ''; } catch(e) {}
-        curAudio = null;
+      if (!('speechSynthesis' in window)) {
+        if (mySess === speakSession && onDone) setTimeout(onDone, 2200);
+        return;
       }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      window.speechSynthesis.cancel();
+      const ut = new SpeechSynthesisUtterance(cleanTxt);
+      ut.lang = 'th-TH';
+      ut.rate = st.voiceRate || 1.0;
+      ut.pitch = 1.0;
+      ut.volume = 0.95;
+      const vObj = pickBestThaiVoice();
+      if (vObj) ut.voice = vObj;
+      ut.onend = () => {
+        if (mySess === speakSession && onDone) setTimeout(onDone, 300);
+      };
+      ut.onerror = () => {
+        if (mySess === speakSession && onDone) setTimeout(onDone, 300);
+      };
+      window.speechSynthesis.speak(ut);
+    }
+
+    function speakTextOnly(rawTxt, onDone, audioKey) {
       const mySess = speakSession;
-      setTimeout(() => {
-        if (mySess !== speakSession) return;
-        const vObj = pickBestThaiVoice();
-        if (vObj && 'speechSynthesis' in window) {
-          const ut = new SpeechSynthesisUtterance(cleanTxt);
-          ut.voice = vObj;
-          ut.lang = vObj.lang || 'th-TH';
-          ut.rate = st.voiceRate || 0.85;
-          ut.pitch = 1.04;
-          ut.volume = 0.90;
-          ut.onend = () => {
-            if (mySess === speakSession && onDone) setTimeout(onDone, 340);
-          };
-          ut.onerror = () => {
-            if (mySess === speakSession && onDone) setTimeout(onDone, 340);
-          };
-          window.speechSynthesis.speak(ut);
-        } else {
-          // Never fall back to an English system voice — play real Thai online voice!
-          speakThaiOnlineFallback(cleanTxt, mySess, onDone);
+      if (sharedAudio) {
+        try {
+          sharedAudio.onended = null;
+          sharedAudio.onerror = null;
+          sharedAudio.pause();
+        } catch (e) {}
+      }
+      currentAudio = null;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      if (!st.voiceURI && audioKey) {
+        const urls = [`audio/${audioKey}.mp3`];
+        if (!location.hostname.includes('github.io')) {
+          urls.push(`${REMOTE_AUDIO_BASE}${audioKey}.mp3`);
         }
-      }, 60);
+        const a = getSharedAudio();
+        const tryPlay = (idx) => {
+          if (mySess !== speakSession) return;
+          if (idx >= urls.length) {
+            speakBrowserFallback(rawTxt, onDone, mySess);
+            return;
+          }
+          a.onended = null;
+          a.onerror = null;
+          a.muted = false;
+          a.volume = 1.0;
+          a.src = urls[idx];
+          a.playbackRate = st.voiceRate || 1.0;
+          currentAudio = a;
+          a.onended = () => {
+            if (currentAudio === a) currentAudio = null;
+            if (mySess === speakSession && onDone) setTimeout(onDone, 260);
+          };
+          a.onerror = () => {
+            if (currentAudio === a) currentAudio = null;
+            tryPlay(idx + 1);
+          };
+          try { a.load(); } catch (e) {}
+          const p = a.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              mobileAudioUnlocked = true;
+              a.playbackRate = st.voiceRate || 1.0;
+            }).catch(() => {
+              if (currentAudio === a) currentAudio = null;
+              tryPlay(idx + 1);
+            });
+          }
+        };
+        tryPlay(0);
+        return;
+      }
+      speakBrowserFallback(rawTxt, onDone, mySess);
     }
 
     function openPresentMode(kind = 'story') {
@@ -2361,6 +2443,7 @@
     });
 
     function playBeat(idx, chainNext = false, includeIntro = false) {
+      unlockMobileAudio();
       speakSession++;
       const mySess = speakSession;
       const u = UNITS.find(x => x.id === st.uid);
@@ -2388,20 +2471,23 @@
         if (beat.sfx) sfxScene(beat.sfx);
         setTimeout(() => {
           if (mySess !== speakSession) return;
+          const beatKey = `u${st.uid}_s${st.page + 1}_b${idx + 1}`;
           speakTextOnly(beat.t, () => {
             if (mySess !== speakSession) return;
             playBeat(idx + 1, chainNext, false);
-          });
+          }, beatKey);
         }, st.sfxOn && beat.sfx ? 350 : 40);
       };
 
       if (includeIntro && idx === 0) {
-        const introLine = (st.page === 0 && u.unitIntro) ? u.unitIntro : (pg.sceneIntro || '');
+        const isUnitIntro = (st.page === 0 && u.unitIntro);
+        const introLine = isUnitIntro ? u.unitIntro : (pg.sceneIntro || '');
+        const introKey = isUnitIntro ? `u${st.uid}_intro` : `u${st.uid}_s${st.page + 1}_intro`;
         if (introLine) {
           sfxScene('royal_harp');
           setTimeout(() => {
             if (mySess !== speakSession) return;
-            speakTextOnly(introLine, runThisBeat);
+            speakTextOnly(introLine, runThisBeat, introKey);
           }, 260);
           return;
         }
@@ -2410,6 +2496,7 @@
     }
 
     function playSyncedCinema() {
+      unlockMobileAudio();
       stopSpeak();
       stopQuizMusic();
       st.mode = 'story';
@@ -2418,6 +2505,7 @@
     }
 
     function playAllScenesAuto() {
+      unlockMobileAudio();
       stopSpeak();
       stopQuizMusic();
       st.mode = 'story';
@@ -2433,6 +2521,7 @@
     }
 
     function speakPresenterShot(i, chain = false) {
+      unlockMobileAudio();
       stopSpeak();
       st.presIdx = i;
       st.isSpeaking = true;
@@ -2448,7 +2537,7 @@
           renderPresenter();
           if (st.presentMode === 'video10') renderPresentOverlay();
         }
-      });
+      }, `p${i + 1}`);
     }
 
     function renderPresenter() {
@@ -2926,7 +3015,7 @@
             </div>
             <p style="margin:8px 0;font-weight:700;color:#1b365d;">★ บัตรกำกับการเรียนรู้ด้วยตนเอง (Self-directed Learning — ตัวชี้วัด DPA ด้านที่ 1 ข้อ 8) : เลือกแผนพัฒนาตนเองหลังคาบเรียน</p>
             ${['ทบทวนใบความรู้ซ่อมเสริมกับครู/เพื่อนให้เข้าใจแม่นยำ 100%','นำความรู้วิธีเฝ้าระวังและป้องกันภัยไปบอกครอบครัวที่บ้าน (Do-Good)','ออกแบบการทดลองหรือสืบค้นข้อมูลธรณีพิบัติภัยต่อยอดด้วยตนเอง'].map(p => `<button class="choice-btn" style="${st.sdl===p?'border-color:#059669;background:#ecfdf5;':''}" onclick="st.sdl='${p}';saveQuizRecord();sfxScene('game_pop');render()">☐ ${p}</button>`).join('')}
-            ${st.sdl ? `<div class="fb-ok">✅ บันทึกเป้าหมายการเรียนรู้แบบนำตนเองแล้ว : “${st.sdl}” (บันทึกเข้าคิวส่งออก Excel แล้ว ${st.quizLogs.length} รายการ)</div>` : ''}
+            ${st.sdl ? `<div class="fb-ok">✅ บันทึกเป้าหมายการเรียนรู้แบบนำตนเองแล้ว : “${st.sdl}” (☁️ ส่งคะแนนเข้าตาราง Google Sheets คุณครูอัตโนมัติแล้วค่ะ!)</div>` : '<div style="margin-top:8px;font-size:0.88em;color:#047857;font-weight:700;">☁️ ระบบส่งคะแนนควิซเข้าตาราง Google Sheets ของคุณครูอัตโนมัติเรียบร้อยแล้วค่ะ (เลือกเป้าหมายด้านบนเพื่อบันทึกเพิ่มได้เลย)</div>'}
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;padding:12px 14px;background:#eff6ff;border:2px solid #38bdf8;border-radius:12px;">
               <button class="btn" onclick="switchMode('game')">◀ กลับไปเล่นเกมอีกครั้ง</button>
               ${st.uid < 6
